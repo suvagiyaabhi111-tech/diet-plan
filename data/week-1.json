@@ -1,0 +1,560 @@
+{
+ "id": "week-1",
+ "title": "Week 1",
+ "startDate": "2026-11-30",
+ "goals": [
+  "Hormonal balance & regular periods",
+  "PCOD / PCOS management",
+  "Healthy & sustainable weight loss",
+  "Reduce inflammation",
+  "Improve energy & overall wellness"
+ ],
+ "focus": [
+  {
+   "k": "Include",
+   "v": "Cruciferous vegetables (broccoli, cabbage, cauliflower, kale)"
+  },
+  {
+   "k": "Add",
+   "v": "Iodine-rich foods (seaweed, til, pumpkin seeds, seasonal greens)"
+  },
+  {
+   "k": "Avoid",
+   "v": "Soya & soya products"
+  },
+  {
+   "k": "Follow",
+   "v": "Seed cycling"
+  }
+ ],
+ "slots": [
+  {
+   "key": "early",
+   "label": "Early Morning",
+   "time": "6:30 – 7:00 AM",
+   "start": "06:30",
+   "end": "07:00",
+   "note": ""
+  },
+  {
+   "key": "tea",
+   "label": "Herbal Tea",
+   "time": "7:00 – 7:30 AM",
+   "start": "07:00",
+   "end": "07:30",
+   "note": ""
+  },
+  {
+   "key": "juice",
+   "label": "Vegetable Juice",
+   "time": "7:30 – 7:45 AM",
+   "start": "07:30",
+   "end": "07:45",
+   "note": ""
+  },
+  {
+   "key": "breakfast",
+   "label": "Breakfast",
+   "time": "8:00 – 9:00 AM",
+   "start": "08:00",
+   "end": "09:00",
+   "note": "Only fruits + seeds"
+  },
+  {
+   "key": "beforeLunch",
+   "label": "Before Lunch",
+   "time": "12:30 PM",
+   "start": "12:30",
+   "end": "12:45",
+   "note": "Compulsory"
+  },
+  {
+   "key": "lunch",
+   "label": "Lunch",
+   "time": "12:45 – 1:30 PM",
+   "start": "12:45",
+   "end": "13:30",
+   "note": "Light & nourishing"
+  },
+  {
+   "key": "evening",
+   "label": "Evening",
+   "time": "4:00 – 5:00 PM",
+   "start": "16:00",
+   "end": "17:00",
+   "note": "Rotate daily"
+  },
+  {
+   "key": "dinner",
+   "label": "Dinner",
+   "time": "7:00 – 8:00 PM",
+   "start": "19:00",
+   "end": "20:00",
+   "note": "Rotate as below"
+  },
+  {
+   "key": "bedtime",
+   "label": "Bedtime",
+   "time": "9:30 – 10:00 PM",
+   "start": "21:30",
+   "end": "22:00",
+   "note": ""
+  }
+ ],
+ "days": [
+  {
+   "day": 1,
+   "meals": {
+    "early": {
+     "name": "Warm Water",
+     "detail": "Jeera + dhaniya soaked",
+     "img": "warm_water"
+    },
+    "tea": {
+     "name": "Mint – Elaichi Tea",
+     "detail": "",
+     "img": "tea_mint_elaichi"
+    },
+    "juice": {
+     "name": "ABC Juice",
+     "detail": "Beetroot + carrot + apple",
+     "img": "juice_abc"
+    },
+    "breakfast": {
+     "name": "Papaya",
+     "detail": "+ Seeds powder (1 tbsp)",
+     "img": "fruit_papaya"
+    },
+    "beforeLunch": {
+     "name": "Buttermilk (200 ml)",
+     "detail": "+ Mixed seeds (flax + pumpkin)",
+     "img": "buttermilk"
+    },
+    "lunch": {
+     "name": "Sprouts Bhel",
+     "detail": "1 bowl + green chutney",
+     "img": "sprouts_bhel"
+    },
+    "evening": {
+     "name": "Sattu Drink",
+     "detail": "Roasted chana sattu · 1 glass",
+     "img": "sattu_drink"
+    },
+    "dinner": {
+     "name": "Quinoa Khichdi",
+     "detail": "1 bowl + steamed veggies",
+     "img": "quinoa_khichdi"
+    },
+    "bedtime": {
+     "name": "TOTTAL Night Powder",
+     "detail": "1 tsp + warm water",
+     "img": "night_powder"
+    }
+   }
+  },
+  {
+   "day": 2,
+   "meals": {
+    "early": {
+     "name": "Warm Water",
+     "detail": "Jeera + dhaniya soaked",
+     "img": "warm_water"
+    },
+    "tea": {
+     "name": "Saunf – Jeera Coriander Tea",
+     "detail": "",
+     "img": "tea_saunf_jeera_coriander"
+    },
+    "juice": {
+     "name": "Lauki – Pudina Juice",
+     "detail": "",
+     "img": "juice_lauki_pudina"
+    },
+    "breakfast": {
+     "name": "Dragon Fruit",
+     "detail": "+ Seeds powder (1 tbsp)",
+     "img": "fruit_dragon"
+    },
+    "beforeLunch": {
+     "name": "Buttermilk (200 ml)",
+     "detail": "+ Sunflower seeds (1 tsp)",
+     "img": "buttermilk"
+    },
+    "lunch": {
+     "name": "Moong Dal Chilla",
+     "detail": "2 small + green chutney",
+     "img": "moong_dal_chilla"
+    },
+    "evening": {
+     "name": "Chia Seed Water",
+     "detail": "1 glass",
+     "img": "chia_water"
+    },
+    "dinner": {
+     "name": "Cucumber Roti",
+     "detail": "2 small + moong sabzi",
+     "img": "cucumber_roti"
+    },
+    "bedtime": {
+     "name": "TOTTAL Night Powder",
+     "detail": "1 tsp + warm water",
+     "img": "night_powder"
+    }
+   }
+  },
+  {
+   "day": 3,
+   "meals": {
+    "early": {
+     "name": "Warm Water",
+     "detail": "Jeera + dhaniya soaked",
+     "img": "warm_water"
+    },
+    "tea": {
+     "name": "Ginger – Mint Tea",
+     "detail": "",
+     "img": "tea_ginger_mint"
+    },
+    "juice": {
+     "name": "Cucumber – Mint Juice",
+     "detail": "",
+     "img": "juice_cucumber_mint"
+    },
+    "breakfast": {
+     "name": "Apple",
+     "detail": "+ Seeds powder (1 tbsp)",
+     "img": "fruit_apple"
+    },
+    "beforeLunch": {
+     "name": "Buttermilk (200 ml)",
+     "detail": "+ Sesame seeds (1 tsp)",
+     "img": "buttermilk"
+    },
+    "lunch": {
+     "name": "Millet Khichdi",
+     "detail": "Sama / little millet · 1 bowl",
+     "img": "millet_khichdi"
+    },
+    "evening": {
+     "name": "Lemon Water",
+     "detail": "With chia seeds · 1 glass",
+     "img": "lemon_water"
+    },
+    "dinner": {
+     "name": "Lauki Sabzi",
+     "detail": "+ Beetroot chapati (2 small)",
+     "img": "lauki_sabzi"
+    },
+    "bedtime": {
+     "name": "TOTTAL Night Powder",
+     "detail": "1 tsp + warm water",
+     "img": "night_powder"
+    }
+   }
+  },
+  {
+   "day": 4,
+   "meals": {
+    "early": {
+     "name": "Warm Water",
+     "detail": "Jeera + dhaniya soaked",
+     "img": "warm_water"
+    },
+    "tea": {
+     "name": "Saunf – Coriander Tea",
+     "detail": "",
+     "img": "tea_saunf_coriander"
+    },
+    "juice": {
+     "name": "ABC Juice",
+     "detail": "",
+     "img": "juice_abc_2"
+    },
+    "breakfast": {
+     "name": "Kiwi",
+     "detail": "+ Seeds powder (1 tbsp)",
+     "img": "fruit_kiwi"
+    },
+    "beforeLunch": {
+     "name": "Buttermilk (200 ml)",
+     "detail": "+ Chia seeds (1 tsp)",
+     "img": "buttermilk"
+    },
+    "lunch": {
+     "name": "Oats Chilla",
+     "detail": "2 small + green chutney",
+     "img": "oats_chilla"
+    },
+    "evening": {
+     "name": "Roasted Makhana Chaat",
+     "detail": "1 bowl",
+     "img": "roasted_makhana"
+    },
+    "dinner": {
+     "name": "Oats Khichdi",
+     "detail": "1 bowl + steamed veggies",
+     "img": "oats_khichdi"
+    },
+    "bedtime": {
+     "name": "TOTTAL Night Powder",
+     "detail": "1 tsp + warm water",
+     "img": "night_powder"
+    }
+   }
+  },
+  {
+   "day": 5,
+   "meals": {
+    "early": {
+     "name": "Warm Water",
+     "detail": "Jeera + dhaniya soaked",
+     "img": "warm_water"
+    },
+    "tea": {
+     "name": "Mint – Ginger – Elaichi Tea",
+     "detail": "",
+     "img": "tea_mint_ginger_elaichi"
+    },
+    "juice": {
+     "name": "Lauki – Mint Juice",
+     "detail": "",
+     "img": "juice_lauki_mint"
+    },
+    "breakfast": {
+     "name": "Strawberry + Apple",
+     "detail": "+ Seeds powder (1 tbsp)",
+     "img": "fruit_strawberry_apple"
+    },
+    "beforeLunch": {
+     "name": "Buttermilk (200 ml)",
+     "detail": "+ Pumpkin seeds (1 tsp)",
+     "img": "buttermilk"
+    },
+    "lunch": {
+     "name": "Quinoa Pulao",
+     "detail": "1 bowl + salad",
+     "img": "quinoa_pulao"
+    },
+    "evening": {
+     "name": "Sweet Potato Chaat",
+     "detail": "1 bowl",
+     "img": "sweet_potato_chaat"
+    },
+    "dinner": {
+     "name": "Besan Chilla",
+     "detail": "2 small + green chutney",
+     "img": "besan_chilla"
+    },
+    "bedtime": {
+     "name": "TOTTAL Night Powder",
+     "detail": "1 tsp + warm water",
+     "img": "night_powder"
+    }
+   }
+  },
+  {
+   "day": 6,
+   "meals": {
+    "early": {
+     "name": "Warm Water",
+     "detail": "Jeera + dhaniya soaked",
+     "img": "warm_water"
+    },
+    "tea": {
+     "name": "Saunf – Jeera Tea",
+     "detail": "",
+     "img": "tea_saunf_jeera"
+    },
+    "juice": {
+     "name": "ABC Juice",
+     "detail": "",
+     "img": "juice_abc_3"
+    },
+    "breakfast": {
+     "name": "Papaya + Kiwi",
+     "detail": "+ Seeds powder (1 tbsp)",
+     "img": "fruit_papaya_kiwi"
+    },
+    "beforeLunch": {
+     "name": "Buttermilk (200 ml)",
+     "detail": "+ Flax seeds (1 tsp)",
+     "img": "buttermilk"
+    },
+    "lunch": {
+     "name": "Dal Rice",
+     "detail": "80% dal + 20% brown rice · 1 bowl + green chutney",
+     "img": "dal_rice"
+    },
+    "evening": {
+     "name": "Sprouts Bhel",
+     "detail": "1 bowl",
+     "img": "sprouts_bhel_bowl",
+     "tag": "Favourite"
+    },
+    "dinner": {
+     "name": "Oats Chilla",
+     "detail": "2 small + mixed veg",
+     "img": "oats_chilla_veg"
+    },
+    "bedtime": {
+     "name": "TOTTAL Night Powder",
+     "detail": "1 tsp + warm water",
+     "img": "night_powder"
+    }
+   }
+  },
+  {
+   "day": 7,
+   "meals": {
+    "early": {
+     "name": "Warm Water",
+     "detail": "Jeera + dhaniya soaked",
+     "img": "warm_water"
+    },
+    "tea": {
+     "name": "Coriander – Mint Tea",
+     "detail": "",
+     "img": "tea_coriander_mint"
+    },
+    "juice": {
+     "name": "Cucumber – Lemon Juice",
+     "detail": "",
+     "img": "juice_cucumber_lemon"
+    },
+    "breakfast": {
+     "name": "Mixed Seasonal Fruits Bowl",
+     "detail": "+ Seeds powder (1 tbsp)",
+     "img": "fruit_mixed"
+    },
+    "beforeLunch": {
+     "name": "Buttermilk (200 ml)",
+     "detail": "+ Mixed seeds (flax + pumpkin)",
+     "img": "buttermilk"
+    },
+    "lunch": {
+     "name": "Makhana Chaat",
+     "detail": "1 bowl + salad + green chutney",
+     "img": "makhana_chaat"
+    },
+    "evening": {
+     "name": "Chana Chaat",
+     "detail": "½ bowl",
+     "img": "chana_chaat"
+    },
+    "dinner": {
+     "name": "Idli + Sambar",
+     "detail": "2 idli + 1 bowl sambar + coconut chutney",
+     "img": "idli_sambar"
+    },
+    "bedtime": {
+     "name": "TOTTAL Night Powder",
+     "detail": "1 tsp + warm water",
+     "img": "night_powder"
+    }
+   }
+  }
+ ],
+ "guidelines": [
+  {
+   "k": "Water",
+   "v": "3 litres a day — sip slowly through the day"
+  },
+  {
+   "k": "Eat mindfully",
+   "v": "Chew each bite 20–30 times"
+  },
+  {
+   "k": "Walking",
+   "v": "Minimum 3,000 steps a day (15–30 min)"
+  },
+  {
+   "k": "Meditation / Pranayama",
+   "v": "10–15 min"
+  },
+  {
+   "k": "Sleep",
+   "v": "8 hours of good, deep sleep"
+  },
+  {
+   "k": "80/20 rule",
+   "v": "80% healthy, 20% flexible"
+  }
+ ],
+ "seedCycling": [
+  {
+   "days": "Day 1 – 14",
+   "phase": "Follicular phase",
+   "seeds": "Flax seeds + Pumpkin seeds",
+   "qty": "1 tbsp + 1 tbsp",
+   "img": [
+    "seed_flax",
+    "seed_pumpkin"
+   ]
+  },
+  {
+   "days": "Day 15 – 28",
+   "phase": "Luteal phase",
+   "seeds": "Sunflower seeds + Sesame seeds",
+   "qty": "1 tbsp + 1 tbsp",
+   "img": [
+    "seed_sunflower",
+    "seed_sesame"
+   ]
+  }
+ ],
+ "portions": [
+  {
+   "name": "Chilla / Cheela",
+   "qty": "2 small",
+   "approx": "≈ 60–80 g",
+   "img": "p_chilla"
+  },
+  {
+   "name": "Khichdi / Pulao",
+   "qty": "1 bowl",
+   "approx": "≈ 1 cup",
+   "img": "p_khichdi"
+  },
+  {
+   "name": "Bhel / Chaat",
+   "qty": "1 bowl",
+   "approx": "≈ 1 cup",
+   "img": "p_bhel"
+  },
+  {
+   "name": "Dal Rice",
+   "qty": "1 bowl",
+   "approx": "80% dal + 20% brown rice · ≈ 1 cup",
+   "img": "p_dalrice"
+  },
+  {
+   "name": "Roti (dinner only)",
+   "qty": "2 small",
+   "approx": "≈ 6 inch",
+   "img": "p_roti"
+  },
+  {
+   "name": "Sabzi",
+   "qty": "½ – 1 cup",
+   "approx": "≈ 100–150 g",
+   "img": "p_sabzi"
+  },
+  {
+   "name": "Soup (if needed)",
+   "qty": "1 cup",
+   "approx": "≈ 150 ml",
+   "img": "p_soup"
+  }
+ ],
+ "notes": [
+  "Breakfast on all 7 days is ONLY fruits + seeds powder.",
+  "Always keep lunch light — chilla, khichdi, bhel, pulao or dal rice.",
+  "Rotate dinner every day — quinoa, oats, chilla, or 2 roti + sabzi.",
+  "Buttermilk with seeds before lunch is compulsory.",
+  "Include cruciferous vegetables (broccoli, cauliflower, cabbage) 3–4 times a week.",
+  "Avoid soya products.",
+  "Include iodine-rich foods — til, pumpkin seeds, seaweed, greens.",
+  "Take TOTTAL Night Powder every night.",
+  "Follow the plan for 7 days and share your feedback."
+ ]
+}
