@@ -390,8 +390,17 @@ function renderSheet() {
   else if (sh.type === 'cycle') r = shCycle();
   else if (sh.type === 'start') r = shStart(sh);
   else if (sh.type === 'image') r = shImage(sh);
+  // keep the zoomed plan image looking at the same spot after the sheet redraws
+  const zb = document.querySelector('#sheet-body .zoombox');
+  const view = zb && zb.scrollWidth ? { fx: (zb.scrollLeft + zb.clientWidth / 2) / zb.scrollWidth, fy: (zb.scrollTop + zb.clientHeight / 2) / zb.scrollHeight } : null;
   $('#sheet-title').textContent = r.title;
   $('#sheet-body').innerHTML = r.body;
+  const nz = view && document.querySelector('#sheet-body .zoombox');
+  if (nz) {
+    const apply = () => { nz.scrollLeft = view.fx * nz.scrollWidth - nz.clientWidth / 2; nz.scrollTop = view.fy * nz.scrollHeight - nz.clientHeight / 2; };
+    const im = nz.querySelector('img');
+    if (im && !im.complete) im.addEventListener('load', apply, { once: true }); else apply();
+  }
 }
 function mealCtx(sh) {
   const pl = planById(sh.planId); if (!pl) return null;
@@ -489,8 +498,26 @@ async function loadImageData(src) {
   }
   const el = await imgEl(src); return drawToData(el, el.naturalWidth, el.naturalHeight);
 }
+function erode(m, w, h, times) {
+  let a = m;
+  for (let t = 0; t < times; t++) {
+    const b = new Uint8Array(w * h);
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+      const k = y * w + x;
+      if (a[k] && a[k - 1] && a[k + 1] && a[k - w] && a[k + w] && a[k - w - 1] && a[k - w + 1] && a[k + w - 1] && a[k + w + 1]) b[k] = 1;
+    }
+    a = b;
+  }
+  return a;
+}
+/* Find the food illustration around a tap. Table lines and text are thin, so they are worn away first;
+   the solid picture left over is then grown back to its full outline. */
 function cutPicture(img, box, seed) {
-  const W = img.W, H = img.H, px = img.px;
+  for (const ero of [2, 1]) { const cv = cutOnce(img, box, seed, ero); if (cv) return cv; }
+  return null;
+}
+function cutOnce(img, box, seed, ero) {
+  const W = img.W, H = img.H, px = img.px, maxSide = 0.18 * Math.max(W, H);
   let [x0, y0, x1, y1] = box.map(Number);
   if (![x0, y0, x1, y1].every(Number.isFinite)) return null;
   for (let grow = 0; grow < 3; grow++) {
@@ -499,22 +526,28 @@ function cutPicture(img, box, seed) {
     const rx1 = Math.min(W, Math.ceil(x1 + bw * 0.3)), ry1 = Math.min(H, Math.ceil(y1 + bh * 0.3));
     const rw = rx1 - rx0, rh = ry1 - ry0;
     if (rw < 10 || rh < 10) return null;
-    const R = [], G = [], B = [];
-    const take = (x, y) => { const i = (y * W + x) * 4; R.push(px[i]); G.push(px[i + 1]); B.push(px[i + 2]); };
-    for (let x = rx0; x < rx1; x++) { take(x, ry0); take(x, ry1 - 1); }
-    for (let y = ry0; y < ry1; y++) { take(rx0, y); take(rx1 - 1, y); }
-    const med = (a) => { a.sort((p, q) => p - q); return a[a.length >> 1]; };
-    const br = med(R), bg = med(G), bb = med(B);
+    // background = the most common colour in the area (the cell around the picture)
+    const cnt = new Uint32Array(4096), sr = new Float64Array(4096), sg = new Float64Array(4096), sb = new Float64Array(4096);
+    for (let y = ry0; y < ry1; y += 2) for (let x = rx0; x < rx1; x += 2) {
+      const i = (y * W + x) * 4, key = ((px[i] >> 4) << 8) | ((px[i + 1] >> 4) << 4) | (px[i + 2] >> 4);
+      cnt[key]++; sr[key] += px[i]; sg[key] += px[i + 1]; sb[key] += px[i + 2];
+    }
+    let top = 0; for (let k = 1; k < 4096; k++) if (cnt[k] > cnt[top]) top = k;
+    const br = sr[top] / cnt[top], bg = sg[top] / cnt[top], bb = sb[top] / cnt[top];
     const n = rw * rh, dist = new Float32Array(n), mask = new Uint8Array(n), dark = new Uint8Array(n);
     for (let y = 0; y < rh; y++) for (let x = 0; x < rw; x++) {
       const i = ((ry0 + y) * W + rx0 + x) * 4, k = y * rw + x, r = px[i], g = px[i + 1], b = px[i + 2];
       const d = Math.sqrt((r - br) * (r - br) + (g - bg) * (g - bg) + (b - bb) * (b - bb));
-      dist[k] = d; mask[k] = d > 24 ? 1 : 0;
-      dark[k] = ((r + g + b) / 3 < 120 && Math.max(r, g, b) - Math.min(r, g, b) < 60) ? 1 : 0;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), lum = (r + g + b) / 3;
+      dist[k] = d;
+      // near-white and cream areas (cell and page backgrounds) never count as picture
+      mask[k] = (d > 22 && !(lum > 222 && mx - mn < 28)) ? 1 : 0;
+      dark[k] = (lum < 120 && mx - mn < 60) ? 1 : 0;
     }
+    const core = erode(mask, rw, rh, ero);
     const lab = new Int32Array(n), stack = new Int32Array(n), comps = [];
     for (let s = 0; s < n; s++) {
-      if (!mask[s] || lab[s]) continue;
+      if (!core[s] || lab[s]) continue;
       const id = comps.length + 1; let top = 0; stack[top++] = s; lab[s] = id;
       let area = 0, nd = 0, cx0 = rw, cy0 = rh, cx1 = 0, cy1 = 0;
       while (top) {
@@ -522,32 +555,56 @@ function cutPicture(img, box, seed) {
         const x = k % rw, y = (k / rw) | 0;
         if (x < cx0) cx0 = x; if (x > cx1) cx1 = x; if (y < cy0) cy0 = y; if (y > cy1) cy1 = y;
         for (let dy = -1; dy <= 1; dy++) { const yy = y + dy; if (yy < 0 || yy >= rh) continue;
-          for (let dx = -1; dx <= 1; dx++) { const xx = x + dx; if (xx < 0 || xx >= rw) continue; const kk = yy * rw + xx; if (mask[kk] && !lab[kk]) { lab[kk] = id; stack[top++] = kk; } } }
+          for (let dx = -1; dx <= 1; dx++) { const xx = x + dx; if (xx < 0 || xx >= rw) continue; const kk = yy * rw + xx; if (core[kk] && !lab[kk]) { lab[kk] = id; stack[top++] = kk; } } }
       }
       comps.push({ id, area, x0: cx0, y0: cy0, x1: cx1 + 1, y1: cy1 + 1, dark: nd / area });
     }
     if (!comps.length) return null;
     const tx = (seed ? seed.x : (x0 + x1) / 2) - rx0, ty = (seed ? seed.y : (y0 + y1) / 2) - ry0;
-    const minArea = Math.max(30, 0.05 * bw * bh);
-    let best = null, bestScore = -1;
-    for (const c of comps) {
-      if (c.area < minArea || c.dark > 0.45) continue;
-      const inside = tx >= c.x0 - 4 && tx <= c.x1 + 4 && ty >= c.y0 - 4 && ty <= c.y1 + 4;
-      const dd = Math.hypot((c.x0 + c.x1) / 2 - tx, (c.y0 + c.y1) / 2 - ty) / Math.max(bw, bh);
-      const score = c.area * (inside ? 2 : 1) / (1 + 2 * dd);
-      if (score > bestScore) { bestScore = score; best = c; }
+    const minArea = Math.max(25, 0.04 * bw * bh);
+    let best = null;
+    if (seed) {
+      // the shape under the finger, or failing that the biggest shape whose box holds the tap
+      const ix = clamp(Math.round(tx), 0, rw - 1), iy = clamp(Math.round(ty), 0, rh - 1);
+      const hit = lab[iy * rw + ix];
+      if (hit && comps[hit - 1].dark <= 0.45 && comps[hit - 1].area >= 25) best = comps[hit - 1];
+      if (!best) for (const c of comps) {
+        if (c.area < minArea || c.dark > 0.45) continue;
+        if (tx >= c.x0 - 3 && tx <= c.x1 + 3 && ty >= c.y0 - 3 && ty <= c.y1 + 3 && (!best || c.area > best.area)) best = c;
+      }
+    } else {
+      let bestScore = -1;
+      for (const c of comps) {
+        if (c.area < minArea || c.dark > 0.45) continue;
+        const inside = tx >= c.x0 - 4 && tx <= c.x1 + 4 && ty >= c.y0 - 4 && ty <= c.y1 + 4;
+        const dd = Math.hypot((c.x0 + c.x1) / 2 - tx, (c.y0 + c.y1) / 2 - ty) / Math.max(bw, bh);
+        const score = c.area * (inside ? 2 : 1) / (1 + 2 * dd);
+        if (score > bestScore) { bestScore = score; best = c; }
+      }
     }
     if (!best) return null;
-    const touches = (best.x0 <= 0 && rx0 > 0) || (best.y0 <= 0 && ry0 > 0) || (best.x1 >= rw && rx1 < W) || (best.y1 >= rh && ry1 < H);
-    if (touches && grow < 2) { x0 = rx0 + best.x0 - 4; y0 = ry0 + best.y0 - 4; x1 = rx0 + best.x1 + 4; y1 = ry0 + best.y1 + 4; continue; }
+    const touches = (best.x0 <= 1 && rx0 > 0) || (best.y0 <= 1 && ry0 > 0) || (best.x1 >= rw - 1 && rx1 < W) || (best.y1 >= rh - 1 && ry1 < H);
+    if (touches && grow < 2 && (best.x1 - best.x0) < maxSide && (best.y1 - best.y0) < maxSide) { x0 = rx0 + best.x0 - 6; y0 = ry0 + best.y0 - 6; x1 = rx0 + best.x1 + 6; y1 = ry0 + best.y1 + 6; continue; }
     const keep = new Uint8Array(comps.length + 1); keep[best.id] = 1;
-    const kx0 = best.x0, ky0 = best.y0, kx1 = best.x1, ky1 = best.y1;
-    for (const c of comps) if (c !== best && c.dark <= 0.45 && c.x0 >= kx0 - 2 && c.x1 <= kx1 + 2 && c.y0 >= ky0 - 2 && c.y1 <= ky1 + 2) keep[c.id] = 1;
-    const cw = kx1 - kx0, ch = ky1 - ky0;
-    if (cw < 12 || ch < 12 || cw / ch < 0.33 || cw / ch > 3) return null;
+    for (const c of comps) if (c !== best && c.dark <= 0.45 && c.x0 >= best.x0 - 2 && c.x1 <= best.x1 + 2 && c.y0 >= best.y0 - 2 && c.y1 <= best.y1 + 2) keep[c.id] = 1;
     const kept = new Uint8Array(n);
     for (let k = 0; k < n; k++) if (lab[k] && keep[lab[k]]) kept[k] = 1;
-    const outside = new Uint8Array(n); let top = 0;
+    for (let it = 0; it < ero + 1; it++) {
+      const add = [];
+      for (let k = 0; k < n; k++) {
+        if (kept[k] || !mask[k]) continue;
+        const x = k % rw, y = (k / rw) | 0;
+        if ((x > 0 && kept[k - 1]) || (x < rw - 1 && kept[k + 1]) || (y > 0 && kept[k - rw]) || (y < rh - 1 && kept[k + rw])) add.push(k);
+      }
+      for (const k of add) kept[k] = 1;
+    }
+    let kx0 = rw, ky0 = rh, kx1 = 0, ky1 = 0;
+    for (let k = 0; k < n; k++) if (kept[k]) { const x = k % rw, y = (k / rw) | 0; if (x < kx0) kx0 = x; if (x > kx1) kx1 = x; if (y < ky0) ky0 = y; if (y > ky1) ky1 = y; }
+    kx1++; ky1++;
+    const cw = kx1 - kx0, ch = ky1 - ky0;
+    if (cw < 12 || ch < 12 || cw / ch < 0.33 || cw / ch > 3 || cw > maxSide || ch > maxSide) return null;
+    // pixels reachable from the edge without crossing the picture are background; the rest (pale centres) stay solid
+    const outside = new Uint8Array(n); top = 0;
     const pushO = (k) => { if (!kept[k] && !outside[k]) { outside[k] = 1; stack[top++] = k; } };
     for (let x = 0; x < rw; x++) { pushO(x); pushO((rh - 1) * rw + x); }
     for (let y = 0; y < rh; y++) { pushO(y * rw); pushO(y * rw + rw - 1); }
@@ -653,8 +710,11 @@ async function saveEdit() {
   sortPlans();
   await persist('plans');
   const title = np.title; discardEdit(); prunePics();
-  S.planId = np.id; S.pickedOn = todayStr(); S.dayIdx = clamp(diffDays(np.startDate, todayStr()), 0, Math.max(0, np.days.length - 1));
-  S.tab = 'today'; render(); window.scrollTo(0, 0); toast(title + ' saved');
+  // stay on the week that covers today; a week that starts later waits in Plans
+  S.pickedOn = null; pickDefault();
+  const showsNew = S.planId === np.id;
+  S.tab = showsNew ? 'today' : 'plans'; render(); window.scrollTo(0, 0);
+  toast(title + ' saved' + (np.startDate > todayStr() ? ' · starts ' + fmtShort(np.startDate) : ''));
 }
 
 /* ---------- backup ---------- */
