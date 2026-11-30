@@ -1,10 +1,9 @@
 /* Offline support: keeps the app, fonts and food pictures on the phone. Bump CACHE when files change. */
-const CACHE = 'diet-plan-v1';
+const CACHE = 'diet-plan-v2';
 const ASSETS = [
-  './', 'index.html', 'app.js?v=1', 'manifest.webmanifest', 'data/week-1.json',
+  './', 'index.html', 'app.js?v=2', 'manifest.webmanifest', 'data/week-1.json',
   'icons/apple-touch-icon.png', 'icons/favicon-48.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
-  'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-500-normal.woff2', 'fonts/inter-latin-600-normal.woff2', 'fonts/inter-latin-700-normal.woff2',
-  'fonts/bricolage-grotesque-latin-700-normal.woff2', 'fonts/bricolage-grotesque-latin-800-normal.woff2',
+  'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-500-normal.woff2', 'fonts/bricolage-grotesque-latin-500-normal.woff2',
   'img/besan_chilla.webp', 'img/buttermilk.webp', 'img/chana_chaat.webp', 'img/chia_water.webp', 'img/cucumber_roti.webp', 'img/dal_rice.webp',
   'img/fruit_apple.webp', 'img/fruit_dragon.webp', 'img/fruit_kiwi.webp', 'img/fruit_mixed.webp', 'img/fruit_papaya.webp',
   'img/fruit_papaya_kiwi.webp', 'img/fruit_strawberry_apple.webp', 'img/idli_sambar.webp', 'img/juice_abc.webp', 'img/juice_abc_2.webp',

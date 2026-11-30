@@ -30,7 +30,7 @@
  "slots": [
   {
    "key": "early",
-   "label": "Early Morning",
+   "label": "Early morning",
    "time": "6:30 – 7:00 AM",
    "start": "06:30",
    "end": "07:00",
@@ -38,7 +38,7 @@
   },
   {
    "key": "tea",
-   "label": "Herbal Tea",
+   "label": "Herbal tea",
    "time": "7:00 – 7:30 AM",
    "start": "07:00",
    "end": "07:30",
@@ -46,7 +46,7 @@
   },
   {
    "key": "juice",
-   "label": "Vegetable Juice",
+   "label": "Vegetable juice",
    "time": "7:30 – 7:45 AM",
    "start": "07:30",
    "end": "07:45",
@@ -62,7 +62,7 @@
   },
   {
    "key": "beforeLunch",
-   "label": "Before Lunch",
+   "label": "Before lunch",
    "time": "12:30 PM",
    "start": "12:30",
    "end": "12:45",
@@ -90,7 +90,7 @@
    "time": "7:00 – 8:00 PM",
    "start": "19:00",
    "end": "20:00",
-   "note": "Rotate as below"
+   "note": "Rotates through the week"
   },
   {
    "key": "bedtime",

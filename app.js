@@ -19,28 +19,32 @@ const LIB = {
   seed_flax: 'Flax seeds', seed_pumpkin: 'Pumpkin seeds', seed_sunflower: 'Sunflower seeds', seed_sesame: 'Sesame seeds',
   p_chilla: 'Chillas', p_khichdi: 'Khichdi / pulao', p_bhel: 'Bhel / chaat', p_dalrice: 'Dal rice plate', p_roti: 'Rotis', p_sabzi: 'Sabzi', p_soup: 'Soup'
 };
+const lucide = (inner) => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
 const IC = {
-  check: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
-  ok: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.3 9.5"/></svg>',
-  edit: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>',
-  image: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 16-5-5-8 8.5"/></svg>',
-  chev: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
-  share: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M8 7.5l4-4 4 4"/><path d="M6.5 10.5H5.5A1.5 1.5 0 0 0 4 12v7a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-7a1.5 1.5 0 0 0-1.5-1.5h-1"/></svg>',
-  glass: '<svg viewBox="0 0 24 30" width="20" height="26" aria-hidden="true"><path d="M4 3h16l-2.2 24H6.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
+  check: lucide('<path d="M20 6 9 17l-5-5"/>'),
+  ok: lucide('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'),
+  edit: lucide('<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>'),
+  image: lucide('<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>'),
+  chev: lucide('<path d="m9 18 6-6-6-6"/>'),
+  share: lucide('<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>'),
+  plus: lucide('<path d="M5 12h14"/><path d="M12 5v14"/>'),
+  minus: lucide('<path d="M5 12h14"/>'),
+  /* a steel tumbler; the water inside rises when the glass is ticked */
+  glass: '<svg viewBox="0 0 24 32" width="24" height="32" aria-hidden="true"><path class="w" d="M5.5 12h13l-1.15 13.4a1.6 1.6 0 0 1-1.6 1.5H8.25a1.6 1.6 0 0 1-1.6-1.5z"/><path d="M4 4.5h16l-1.9 21.6a2.5 2.5 0 0 1-2.5 2.3H8.4a2.5 2.5 0 0 1-2.5-2.3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
 };
 const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const KEY_RE = /^[A-Za-z][A-Za-z0-9_]{0,31}$/;
 const DEFAULT_SLOTS = [
-  { key: 'early', label: 'Early Morning', time: '6:30 – 7:00 AM', start: '06:30', end: '07:00', note: '' },
-  { key: 'tea', label: 'Herbal Tea', time: '7:00 – 7:30 AM', start: '07:00', end: '07:30', note: '' },
-  { key: 'juice', label: 'Vegetable Juice', time: '7:30 – 7:45 AM', start: '07:30', end: '07:45', note: '' },
+  { key: 'early', label: 'Early morning', time: '6:30 – 7:00 AM', start: '06:30', end: '07:00', note: '' },
+  { key: 'tea', label: 'Herbal tea', time: '7:00 – 7:30 AM', start: '07:00', end: '07:30', note: '' },
+  { key: 'juice', label: 'Vegetable juice', time: '7:30 – 7:45 AM', start: '07:30', end: '07:45', note: '' },
   { key: 'breakfast', label: 'Breakfast', time: '8:00 – 9:00 AM', start: '08:00', end: '09:00', note: 'Only fruits + seeds' },
-  { key: 'beforeLunch', label: 'Before Lunch', time: '12:30 PM', start: '12:30', end: '12:45', note: 'Compulsory' },
+  { key: 'beforeLunch', label: 'Before lunch', time: '12:30 PM', start: '12:30', end: '12:45', note: 'Compulsory' },
   { key: 'lunch', label: 'Lunch', time: '12:45 – 1:30 PM', start: '12:45', end: '13:30', note: 'Light & nourishing' },
   { key: 'evening', label: 'Evening', time: '4:00 – 5:00 PM', start: '16:00', end: '17:00', note: 'Rotate daily' },
-  { key: 'dinner', label: 'Dinner', time: '7:00 – 8:00 PM', start: '19:00', end: '20:00', note: 'Rotate as below' },
+  { key: 'dinner', label: 'Dinner', time: '7:00 – 8:00 PM', start: '19:00', end: '20:00', note: 'Rotates through the week' },
   { key: 'bedtime', label: 'Bedtime', time: '9:30 – 10:00 PM', start: '21:30', end: '22:00', note: '' }
 ];
 const PIC_RE = /^[a-z0-9]{6,40}$/;
@@ -103,6 +107,9 @@ const fmtShort = (s) => { const p = parts(s); return WD[p.wd] + ' ' + p.d + ' ' 
 const fmtLong = (s) => { const p = parts(s); return WDL[p.wd] + ' ' + p.d + ' ' + MO[p.m]; };
 const toMin = (t) => { if (!t) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 function txt(v, max) { if (v == null) return ''; if (typeof v !== 'string') v = String(v); return v.replace(/\s+/g, ' ').trim().slice(0, max || 160); }
+/* labels read in sentence case ("Early Morning" → "Early morning"); acronyms and brand words stay */
+const sentence = (s) => s.split(' ').map((w, i) => (i && /^[A-Z][a-z]+$/.test(w)) ? w.toLowerCase() : w).join(' ');
+const fixNote = (n) => n === 'Rotate as below' ? 'Rotates through the week' : n;
 function list(v, max, fn) { return Array.isArray(v) ? v.slice(0, max).map(fn).filter((x) => x != null && x !== '') : []; }
 function normTime(v) { const s = txt(v, 5); return /^([01]?\d|2[0-3]):[0-5]\d$/.test(s) ? s.padStart(5, '0') : ''; }
 const newId = () => (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
@@ -122,7 +129,7 @@ function normPlan(id, raw) {
   if (!raw || typeof raw !== 'object') return null;
   const seen = new Set();
   const slots = list(raw.slots, 16, (s) => (s && KEY_RE.test(s.key) && !seen.has(s.key) && seen.add(s.key)) ? {
-    key: s.key, label: txt(s.label, 32) || s.key, time: txt(s.time, 32), start: normTime(s.start), end: normTime(s.end), note: txt(s.note, 48)
+    key: s.key, label: sentence(txt(s.label, 32)) || s.key, time: txt(s.time, 32), start: normTime(s.start), end: normTime(s.end), note: fixNote(txt(s.note, 48))
   } : null);
   const days = list(raw.days, 14, (d) => {
     const src = d && d.meals && typeof d.meals === 'object' ? d.meals : {};
@@ -229,12 +236,20 @@ async function prunePics() {
 }
 
 /* ---------- views ---------- */
+const heading = (h, sub) => '<div class="title">' + h + (sub ? '<p class="sub">' + sub + '</p>' : '') + '</div>';
+const detailOf = (m) => [m.detail, m.tag].filter(Boolean).map(esc).join(' · ');
 function vEmpty() {
-  return '<header class="top"><p class="eyebrow">Diet plan</p><h1>No plan yet</h1></header><div class="stack"><section class="card cta"><h2>Add a week</h2><p>Make a week from the plan image you get each week.</p><button class="btn primary" data-act="new-week">Add a week</button></section></div>';
+  return '<header class="top">' + heading('<h1>No plan yet</h1>') + '</header><div class="stack"><section class="card"><h2>Add a week</h2><p class="para">Make a week from the plan image you get each week</p><button class="btn primary" data-act="new-week">Add a week</button></section></div>';
 }
 function installHint() {
   if (standalone || S.settings.hideInstall) return '';
-  return '<div class="hint">' + IC.share + '<div><p><b>Put it on your Home Screen.</b> In Safari, tap Share, then Add to Home Screen. Always open it from that icon: the Home Screen app keeps your ticks and weeks.</p><button class="link" data-act="hide-install">Got it</button></div></div>';
+  return '<div class="notice">' + IC.share + '<div class="notice-body"><p class="nm">Add it to your Home Screen</p><p>In Safari, tap Share, then Add to Home Screen. Always open it from that icon, which keeps your ticks and weeks.</p><button class="link" data-act="hide-install">Got it</button></div></div>';
+}
+function dayChips(p, i, act, t) {
+  return p.days.map((_, j) => {
+    const dj = addDays(p.startDate, j);
+    return '<button class="chip" data-act="' + act + '" data-i="' + j + '" aria-current="' + (j === i) + '" aria-label="Day ' + (j + 1) + ', ' + fmtLong(dj) + '"><span class="cw">' + WD[parts(dj).wd] + '</span><span class="cd">' + parts(dj).d + '</span>' + (t && dj === t ? '<span class="dot" aria-hidden="true"></span>' : '') + '</button>';
+  }).join('');
 }
 function vToday() {
   const p = cur(); if (!p) return vEmpty();
@@ -246,42 +261,39 @@ function vToday() {
   const flag = date === t ? nowNext(slots, done) : {};
   const first = txt(S.settings.name, 30).split(' ')[0];
   let banner = '';
-  if (t < p.startDate) banner = 'This plan starts on ' + fmtLong(p.startDate) + '.';
-  else if (t > planEnd(p)) banner = 'This plan finished on ' + fmtLong(planEnd(p)) + '. Add next week\'s plan from Plans.';
-  const chips = p.days.map((_, j) => {
-    const dj = addDays(p.startDate, j);
-    return '<button class="chip" data-act="day" data-i="' + j + '" aria-current="' + (j === i) + '" aria-label="Day ' + (j + 1) + ', ' + fmtLong(dj) + '"><span class="cd">D' + (j + 1) + '</span><span class="cw">' + WD[parts(dj).wd] + '</span>' + (dj === t ? '<span class="dot" aria-hidden="true"></span>' : '') + '</button>';
-  }).join('');
+  if (t < p.startDate) banner = 'Starts ' + fmtLong(p.startDate);
+  else if (t > planEnd(p)) banner = 'Finished ' + fmtLong(planEnd(p)) + '. Add next week\'s plan in Plans.';
   let hero = '';
   const hk = flag.now || flag.next;
   if (hk) {
-    const s = slots.find((x) => x.key === hk), m = day.meals[hk];
-    hero = '<section class="next"><span class="tile">' + pic(m) + '</span><div class="next-body"><span class="lbl">' + (flag.now ? 'Now' : 'Up next') + ' · ' + esc(s.label) + (s.time ? ' · ' + esc(s.time) : '') + '</span><span class="nm">' + esc(m.name) + '</span>' + (m.detail ? '<span class="dt">' + esc(m.detail) + '</span>' : '') + '<button class="btn" data-act="tick" data-k="' + esc(hk) + '">' + IC.check + ' Mark done</button></div></section>';
+    const s = slots.find((x) => x.key === hk), m = day.meals[hk], d = detailOf(m);
+    hero = '<section class="card next"><span class="plate lg">' + pic(m) + '</span><div class="next-body"><p class="slot"><span class="now">' + (flag.now ? 'Now' : 'Up next') + '</span> · ' + esc(s.label) + (s.time ? ' · ' + esc(s.time) : '') + '</p><h2 class="next-name">' + esc(m.name) + '</h2>' + (d ? '<p class="dt">' + d + '</p>' : '') + '<button class="btn primary" data-act="tick" data-k="' + esc(hk) + '">' + IC.check + 'Mark done</button></div></section>';
   } else if (date === t && slots.length && nDone === slots.length) {
-    hero = '<div class="alldone">' + IC.ok + ' Every meal for today is ticked off.</div>';
+    hero = '<div class="notice ok">' + IC.ok + '<p class="nm">All ' + slots.length + ' meals done today</p></div>';
   }
   const items = slots.map((s) => {
-    const m = day.meals[s.key], isDone = !!done[s.key];
-    const pillH = flag.now === s.key ? '<span class="pill now">Now</span>' : flag.next === s.key ? '<span class="pill">Next</span>' : '';
-    return '<li class="meal' + (isDone ? ' done' : '') + (hk === s.key ? ' hot' : '') + '">' +
-      '<button class="meal-main" data-act="meal" data-k="' + esc(s.key) + '"><span class="tile">' + pic(m) + '</span><span class="mt"><span class="slot">' + esc(s.label) + (s.time ? ' · ' + esc(s.time) : '') + pillH + '</span><span class="nm">' + esc(m.name) + '</span>' + (m.detail ? '<span class="dt">' + esc(m.detail) + '</span>' : '') + (m.tag ? '<span class="tagx">' + esc(m.tag) + '</span>' : '') + '</span></button>' +
-      '<button class="tick" data-act="tick" data-k="' + esc(s.key) + '" aria-pressed="' + isDone + '" aria-label="' + (isDone ? 'Undo ' : 'Tick off ') + esc(s.label) + '"><span class="box">' + (isDone ? IC.check : '') + '</span></button></li>';
+    const m = day.meals[s.key], isDone = !!done[s.key], d = detailOf(m);
+    const mark = flag.now === s.key ? ' · <span class="now">Now</span>' : '';
+    return '<li class="row' + (isDone ? ' done' : '') + '"><button class="row-main" data-act="meal" data-k="' + esc(s.key) + '"><span class="plate">' + pic(m) + '</span><span class="mt"><span class="slot">' + esc(s.label) + (s.time ? ' · ' + esc(s.time) : '') + mark + '</span><span class="nm">' + esc(m.name) + '</span>' + (d ? '<span class="dt">' + d + '</span>' : '') + '</span></button>' +
+      '<button class="tick" data-act="tick" data-k="' + esc(s.key) + '" aria-pressed="' + isDone + '" aria-label="' + (isDone ? 'Mark not done: ' : 'Mark done: ') + esc(s.label) + '"><span class="box">' + (isDone ? IC.check : '') + '</span></button></li>';
   }).join('');
-  return '<header class="top"><div class="top-row"><div><p class="eyebrow">' + esc(first ? first + '\'s day' : 'Today') + ' · ' + esc(p.title) + '</p><h1>Day ' + (i + 1) + '<span class="h1-date">' + esc(fmtShort(date)) + '</span></h1></div><div class="count" role="img" aria-label="' + nDone + ' of ' + slots.length + ' meals done"><b>' + nDone + '</b>/' + slots.length + '</div></div>' +
-    '<div class="progress" aria-hidden="true"><i style="width:' + (slots.length ? Math.round(nDone / slots.length * 100) : 0) + '%"></i></div>' +
-    '<nav class="chips" id="chips" aria-label="Days of this plan">' + chips + '</nav></header>' +
-    '<div class="stack">' + installHint() + (banner ? '<p class="banner">' + esc(banner) + '</p>' : '') + hero +
-    '<ol class="meals" aria-label="Meals for day ' + (i + 1) + '">' + items + '</ol>' + waterCard(p, log) + seedCard(p, date) + '</div>';
+  const eyebrow = [first, p.title, date === t ? 'Today' : ''].filter(Boolean).map(esc).join(' · ');
+  const pct = slots.length ? nDone / slots.length : 0;
+  return '<header class="top"><div class="top-row">' + heading('<p class="eyebrow">' + eyebrow + '</p><h1>Day ' + (i + 1) + '<span class="h1-date">' + esc(fmtShort(date)) + '</span></h1>') + '<p class="count"><b>' + nDone + '</b> of ' + slots.length + ' done</p></div>' +
+    '<div class="progress" aria-hidden="true"><i style="transform:scaleX(' + pct.toFixed(3) + ')"></i></div>' +
+    '<nav class="chips" id="chips" aria-label="Days of this plan">' + dayChips(p, i, 'day', t) + '</nav></header>' +
+    '<div class="stack">' + installHint() + (banner ? '<p class="notice">' + esc(banner) + '</p>' : '') + hero +
+    '<ol class="list" aria-label="Meals for day ' + (i + 1) + '">' + items + '</ol>' + waterCard(p, log) + seedCard(p, date) + '</div>';
 }
 function waterCard(p, log) {
   const total = waterGlasses(p), n = clamp(Number(log.water) || 0, 0, total);
   const litres = (n * 0.25).toFixed(2).replace(/\.?0+$/, '') || '0';
   let g = '';
   for (let k = 0; k < total; k++) g += '<button class="glass' + (k < n ? ' on' : '') + '" data-act="water" data-n="' + (k + 1) + '" aria-pressed="' + (k < n) + '" aria-label="' + (k + 1) + ' glass' + (k ? 'es' : '') + ' of water">' + IC.glass + '</button>';
-  return '<section class="card"><div class="card-head"><h2>Water</h2><span class="wl">' + litres + ' of ' + (total / 4) + ' L</span></div><div class="glasses">' + g + '</div><p class="muted small">Each glass is 250 ml. Sip slowly through the day.</p></section>';
+  return '<section class="card"><div class="card-head"><h2>Water</h2><p class="figure"><b>' + litres + '</b> of ' + (total / 4) + ' L</p></div><div class="glasses">' + g + '</div><p class="caption">Each glass is 250 ml. Sip slowly through the day.</p></section>';
 }
 function seedRow(s) {
-  return '<div class="seed-row"><span class="seed-pics">' + (s.img || []).map(libImg).join('') + '</span><span><b>' + esc(s.days) + '</b>' + (s.phase ? ' · ' + esc(s.phase) : '') + '<br><span class="muted">' + esc(s.seeds) + (s.qty ? ' · ' + esc(s.qty) : '') + '</span></span></div>';
+  return '<div class="seed-row"><span class="seed-pics">' + (s.img || []).map((k) => '<span class="plate sm">' + libImg(k) + '</span>').join('') + '</span><span class="mt"><span class="nm">' + esc(s.days) + (s.phase ? ' · ' + esc(s.phase) : '') + '</span><span class="dt">' + esc(s.seeds) + (s.qty ? ' · ' + esc(s.qty) : '') + '</span></span></div>';
 }
 function seedCard(p, date) {
   if (!p.seedCycling.length) return '';
@@ -290,10 +302,10 @@ function seedCard(p, date) {
   if (isDate(cs) && cs <= date) {
     const cd = diffDays(cs, date) + 1;
     const ph = cd <= 14 ? p.seedCycling[0] : cd <= 28 ? (p.seedCycling[1] || null) : null;
-    body = ph ? '<p><b>Cycle day ' + cd + '</b></p>' + seedRow(ph)
-      : '<p><b>Cycle day ' + cd + '</b></p><p class="muted small">This is past day 28, where the plan\'s seed cycling ends. Check with your nutritionist which seeds to take until the next period, then update the cycle date.</p>';
+    body = '<p class="figure"><b>Cycle day ' + cd + '</b></p>' + (ph ? seedRow(ph)
+      : '<p class="caption">This is past day 28, where the plan\'s seed cycling ends. Check with your nutritionist which seeds to take until the next period, then update the cycle date.</p>');
   } else {
-    body = p.seedCycling.map(seedRow).join('') + '<p class="muted small">Add the first day of the last period to see which seeds are for today.</p>';
+    body = p.seedCycling.map(seedRow).join('') + '<p class="caption">Add the first day of the last period to see today\'s seeds</p>';
   }
   return '<section class="card"><div class="card-head"><h2>Seed cycling</h2><button class="link" data-act="cycle">' + (isDate(cs) ? 'Change cycle date' : 'Set cycle date') + '</button></div>' + body + '</section>';
 }
@@ -301,59 +313,58 @@ function vWeek() {
   const p = cur(); if (!p) return vEmpty();
   const t = todayStr();
   const days = p.days.map((d, j) => {
-    const date = addDays(p.startDate, j);
+    const date = addDays(p.startDate, j), isToday = date === t;
     const log = S.logs[date] || {}; const done = (log.done && typeof log.done === 'object') ? log.done : {};
     const slots = p.slots.filter((s) => d.meals[s.key]);
     const nd = slots.filter((s) => done[s.key]).length;
-    const mini = slots.map((s) => { const m = d.meals[s.key]; return '<li class="' + (done[s.key] ? 'done' : '') + '"><span class="tile sm">' + pic(m) + '</span><span class="slot">' + esc(s.label) + '</span><span class="mini-n">' + esc(m.name) + '</span></li>'; }).join('');
-    return '<article class="card day' + (date === t ? ' is-today' : '') + '"><button class="day-head" data-act="goto" data-i="' + j + '"><span class="dpill">Day ' + (j + 1) + '</span><span class="dname">' + esc(fmtLong(date)) + (date === t ? ' · today' : '') + '</span><span class="dcount">' + nd + '/' + slots.length + '</span>' + IC.chev + '</button><ul class="mini">' + mini + '</ul></article>';
+    const mini = slots.map((s) => { const m = d.meals[s.key]; return '<li' + (done[s.key] ? ' class="done"' : '') + '><span class="plate md">' + pic(m) + '</span><span class="slot">' + esc(s.label) + '</span><span class="mini-n">' + esc(m.name) + '</span></li>'; }).join('');
+    return '<article class="card day' + (isToday ? ' is-today' : '') + '"><button class="day-head" data-act="goto" data-i="' + j + '"><span class="nm">Day ' + (j + 1) + '</span><span class="dt">' + esc(fmtLong(date)) + '</span>' + (isToday ? '<span class="now">Today</span>' : '') + '<span class="day-count">' + nd + ' of ' + slots.length + '</span>' + IC.chev + '</button><ul class="mini">' + mini + '</ul></article>';
   }).join('');
-  return '<header class="top"><p class="eyebrow">' + esc(p.title) + '</p><h1>Week at a glance</h1><p class="sub">' + esc(fmtShort(p.startDate)) + ' – ' + esc(fmtShort(planEnd(p))) + '</p></header><div class="stack">' + days + '</div>';
+  return '<header class="top">' + heading('<h1>' + esc(p.title) + '</h1>', esc(fmtShort(p.startDate)) + ' – ' + esc(fmtShort(planEnd(p)))) + '</header><div class="stack">' + days + '</div>';
 }
 function vGuide() {
   const p = cur(); if (!p) return vEmpty();
   const out = [];
   if (p.goals.length) out.push('<section class="card"><h2>Goals</h2><ul class="checks">' + p.goals.map((g) => '<li>' + IC.ok + '<span>' + esc(g) + '</span></li>').join('') + '</ul></section>');
-  if (p.focus.length) out.push('<section class="card"><h2>Special focus</h2><dl class="focus">' + p.focus.map((f) => '<dt class="' + (/avoid/i.test(f.k) ? 'avoid' : '') + '">' + esc(f.k) + '</dt><dd>' + esc(f.v) + '</dd>').join('') + '</dl></section>');
-  if (p.guidelines.length) out.push('<section class="card"><h2>Daily habits</h2><dl class="habits">' + p.guidelines.map((g) => '<dt>' + esc(g.k) + '</dt><dd>' + esc(g.v) + '</dd>').join('') + '</dl></section>');
-  if (p.seedCycling.length) out.push('<section class="card"><div class="card-head"><h2>Seed cycling</h2><button class="link" data-act="cycle">' + (isDate(S.settings.cycleStart) ? 'Change cycle date' : 'Set cycle date') + '</button></div><p class="muted small">Counted by cycle day, from the first day of the period.</p>' + p.seedCycling.map(seedRow).join('') + '</section>');
-  if (p.portions.length) out.push('<section class="card"><h2>Portion guide</h2><p class="muted small">Per meal</p><ul class="portions">' + p.portions.map((x) => '<li><span class="tile sm">' + (x.img ? libImg(x.img) : '<span class="ph" aria-hidden="true">' + esc(x.name.charAt(0)) + '</span>') + '</span><span class="mt"><span class="nm" style="font-size:14.5px">' + esc(x.name) + '</span><span class="dt">' + esc(x.qty) + (x.approx ? ' · ' + esc(x.approx) : '') + '</span></span></li>').join('') + '</ul></section>');
-  if (p.notes.length) out.push('<section class="card"><h2>Important notes</h2><ul class="notes">' + p.notes.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></section>');
-  return '<header class="top"><p class="eyebrow">' + esc(p.title) + '</p><h1>Guide</h1><p class="sub">Goals, habits, portions and notes from the plan.</p></header><div class="stack">' + out.join('') + '</div>';
+  if (p.focus.length) out.push('<section class="card"><h2>Special focus</h2><dl class="focus">' + p.focus.map((f) => '<dt' + (/avoid/i.test(f.k) ? ' class="avoid"' : '') + '>' + esc(f.k) + '</dt><dd>' + esc(f.v) + '</dd>').join('') + '</dl></section>');
+  if (p.guidelines.length) out.push('<section class="card"><h2>Daily habits</h2><dl class="habits">' + p.guidelines.map((g) => '<div><dt>' + esc(g.k) + '</dt><dd>' + esc(g.v) + '</dd></div>').join('') + '</dl></section>');
+  if (p.seedCycling.length) out.push('<section class="card"><div class="card-head"><h2>Seed cycling</h2><button class="link" data-act="cycle">' + (isDate(S.settings.cycleStart) ? 'Change cycle date' : 'Set cycle date') + '</button></div><p class="caption">Counted by cycle day, from the first day of the period</p>' + p.seedCycling.map(seedRow).join('') + '</section>');
+  if (p.portions.length) out.push('<section class="card"><h2>Portion guide</h2><ul class="plist">' + p.portions.map((x) => '<li><span class="plate sm">' + (x.img ? libImg(x.img) : '<span class="ph" aria-hidden="true">' + esc(x.name.charAt(0)) + '</span>') + '</span><span class="mt"><span class="nm">' + esc(x.name) + '</span><span class="dt">' + esc(x.qty) + (x.approx ? ' · ' + esc(x.approx) : '') + '</span></span></li>').join('') + '</ul></section>');
+  if (p.notes.length) out.push('<section class="card"><h2>Important notes</h2><ul class="notes">' + p.notes.map((x) => '<li>' + esc(x.replace(/\.$/, '')) + '</li>').join('') + '</ul></section>');
+  return '<header class="top">' + heading('<h1>Guide</h1>', 'Goals, habits, portions and notes from the plan') + '</header><div class="stack">' + out.join('') + '</div>';
 }
 function vPlans() {
   const t = todayStr();
-  const rows = S.plans.slice().reverse().map((p, idx) => {
+  const rows = S.plans.slice().reverse().map((p) => {
     const end = planEnd(p);
-    const st = (p.startDate <= t && t <= end) ? '<span class="state cur">Current</span>' : p.startDate > t ? '<span class="state up">Coming up</span>' : '<span class="state">Finished</span>';
+    const st = (p.startDate <= t && t <= end) ? '<span class="state cur">Current</span>' : p.startDate > t ? '<span class="state">Coming up</span>' : '<span class="state old">Finished</span>';
     const open = p.id === S.planId;
-    const confirm = S.confirmDel === p.id ? '<div class="confirm"><p><b>Delete ' + esc(p.title) + '?</b> Its meals and ticks go for good.</p><div class="row-btns"><button class="btn danger" data-act="del-yes" data-id="' + esc(p.id) + '">Delete</button><button class="btn" data-act="del-no">Keep it</button></div></div>' : '';
-    return '<div class="plan-row' + (idx === 0 ? ' first' : '') + '"><div class="plan-top"><span class="plan-name">' + esc(p.title) + '</span>' + st + '</div><span class="muted small">' + esc(fmtShort(p.startDate)) + ' – ' + esc(fmtShort(end)) + (open ? ' · showing now' : '') + '</span>' +
-      '<div class="row-btns">' + (open ? '' : '<button class="btn" data-act="open-plan" data-id="' + esc(p.id) + '">Show</button>') + '<button class="btn" data-act="edit-plan" data-id="' + esc(p.id) + '">' + IC.edit + ' Edit meals</button>' + (p.sourcePic ? '<button class="btn" data-act="original" data-id="' + esc(p.id) + '">' + IC.image + ' Plan image</button>' : '') + '<button class="btn" data-act="start" data-id="' + esc(p.id) + '">Day 1 date</button><button class="btn" data-act="del" data-id="' + esc(p.id) + '">Delete</button></div>' + confirm + '</div>';
+    const confirm = S.confirmDel === p.id ? '<div class="confirm"><p><b>Delete ' + esc(p.title) + '?</b> Its meals and ticks go for good.</p><div class="row-btns"><button class="btn sm danger" data-act="del-yes" data-id="' + esc(p.id) + '">Delete</button><button class="btn sm" data-act="del-no">Keep it</button></div></div>' : '';
+    return '<div class="plan-row"><div class="plan-top"><span class="nm">' + esc(p.title) + '</span>' + st + '</div><p class="caption">' + esc(fmtShort(p.startDate)) + ' – ' + esc(fmtShort(end)) + (open ? ' · showing now' : '') + '</p>' +
+      '<div class="row-btns">' + (open ? '' : '<button class="btn sm" data-act="open-plan" data-id="' + esc(p.id) + '">Show</button>') + '<button class="btn sm" data-act="edit-plan" data-id="' + esc(p.id) + '">' + IC.edit + 'Edit meals</button>' + (p.sourcePic ? '<button class="btn sm" data-act="original" data-id="' + esc(p.id) + '">' + IC.image + 'Plan image</button>' : '') + '<button class="btn sm" data-act="start" data-id="' + esc(p.id) + '">Day 1 date</button><button class="btn sm" data-act="del" data-id="' + esc(p.id) + '">Delete</button></div>' + confirm + '</div>';
   }).join('');
-  const restoreConfirm = S.confirmRestore ? '<div class="confirm"><p><b>Replace everything on this phone with the backup from ' + esc(S.confirmRestore.when) + '?</b> Current weeks and ticks are replaced.</p><div class="row-btns"><button class="btn danger" data-act="restore-yes">Restore</button><button class="btn" data-act="restore-no">Cancel</button></div></div>' : '';
-  return '<header class="top"><p class="eyebrow">Diet plan</p><h1>Plans</h1></header><div class="stack">' +
-    '<section class="card cta"><h2>Next week\'s plan</h2><p>Add the new week from the plan image: it starts as a copy of the last week, so you only change what is different. Tap a meal\'s picture to cut it from the new image.</p><button class="btn primary" data-act="new-week">Add next week</button></section>' +
-    (rows ? '<section class="card"><h2>Your weeks</h2>' + rows + '</section>' : '') +
-    '<section class="card"><h2>Settings</h2><div class="form"><label for="set-name">Whose plan is it? (stays on this phone)</label><div class="row-btns"><input id="set-name" class="inp" style="flex:1;min-width:0" maxlength="30" value="' + esc(S.settings.name || '') + '" placeholder="First name"><button class="btn" data-act="save-name">Save</button></div></div>' +
-    '<div class="card-head"><span><b>Seed cycling date</b><br><span class="muted small">' + (isDate(S.settings.cycleStart) ? 'Last period started ' + esc(fmtLong(S.settings.cycleStart)) + '.' : 'Not set yet.') + '</span></span><button class="link" data-act="cycle">' + (isDate(S.settings.cycleStart) ? 'Change' : 'Set') + '</button></div></section>' +
-    '<section class="card"><h2>Backup</h2><p class="muted small">Weeks, pictures and ticks are saved only on this phone' + (store.isMemory() ? ' (this browser is not keeping them, so save a backup)' : '') + '. Save a backup now and then, and use it to move everything to another phone.</p><div class="row-btns"><button class="btn" data-act="backup">Save backup</button><button class="btn" data-act="restore">Restore backup</button></div>' + restoreConfirm + '</section>' +
+  const restoreConfirm = S.confirmRestore ? '<div class="confirm"><p><b>Replace everything on this phone with the backup from ' + esc(S.confirmRestore.when) + '?</b> Current weeks and ticks are replaced.</p><div class="row-btns"><button class="btn sm danger" data-act="restore-yes">Restore</button><button class="btn sm" data-act="restore-no">Cancel</button></div></div>' : '';
+  const cs = S.settings.cycleStart;
+  return '<header class="top">' + heading('<h1>Plans</h1>') + '</header><div class="stack">' +
+    '<section class="card"><h2>Next week\'s plan</h2><p class="para">It starts as a copy of the last week, so you only change what\'s different. Tap a meal\'s picture to cut a new one from the plan image.</p><button class="btn primary" data-act="new-week">Add next week</button></section>' +
+    (rows ? '<section class="card"><h2>Your weeks</h2><div class="plan-list">' + rows + '</div></section>' : '') +
+    '<section class="card"><h2>Settings</h2><div class="form"><label class="flabel" for="set-name">Whose plan is it?</label><div class="input-row"><input id="set-name" class="inp" maxlength="30" value="' + esc(S.settings.name || '') + '" placeholder="First name"><button class="btn" data-act="save-name">Save</button></div><p class="caption">Stays on this phone</p></div>' +
+    '<div class="card-head"><span class="mt"><span class="nm">Seed cycling date</span><span class="dt">' + (isDate(cs) ? 'Last period started ' + esc(fmtLong(cs)) : 'Not set') + '</span></span><button class="link" data-act="cycle">' + (isDate(cs) ? 'Change' : 'Set') + '</button></div></section>' +
+    '<section class="card"><h2>Backup</h2><p class="para">Weeks, pictures and ticks are saved only on this phone' + (store.isMemory() ? ', and this browser isn\'t keeping them, so save a backup now' : '') + '. Save a backup now and then, and use it to move everything to another phone.</p><div class="row-btns"><button class="btn" data-act="backup">Save backup</button><button class="btn" data-act="restore">Restore backup</button></div>' + restoreConfirm + '</section>' +
     '</div>';
 }
 function vEdit() {
   const e = S.edit, p = e.plan, i = clamp(e.day, 0, p.days.length - 1), day = p.days[i];
-  const chips = p.days.map((_, j) => '<button class="chip" data-act="eday" data-i="' + j + '" aria-current="' + (j === i) + '"><span class="cd">D' + (j + 1) + '</span><span class="cw">' + WD[parts(addDays(p.startDate, j)).wd] + '</span></button>').join('');
   const hasImg = !!(e.sourceBlob || p.sourcePic);
   const rows = p.slots.map((s) => {
     const m = day.meals[s.key] || { name: '', detail: '' };
-    return '<li class="erow"><button class="tile" data-act="epick" data-k="' + esc(s.key) + '" aria-label="Change picture for ' + esc(s.label) + '">' + pic(m) + '</button><div class="efields"><label class="slot" for="en-' + esc(s.key) + '">' + esc(s.label) + (s.time ? ' · ' + esc(s.time) : '') + '</label>' +
+    return '<li class="erow"><button class="plate" data-act="epick" data-k="' + esc(s.key) + '" aria-label="Change picture for ' + esc(s.label) + '">' + pic(m) + '</button><div class="efields"><label class="slot" for="en-' + esc(s.key) + '">' + esc(s.label) + (s.time ? ' · ' + esc(s.time) : '') + '</label>' +
       '<input id="en-' + esc(s.key) + '" class="inp" data-f="name" data-k="' + esc(s.key) + '" maxlength="80" placeholder="Food or drink" value="' + esc(m.name) + '">' +
-      '<input id="ed-' + esc(s.key) + '" class="inp sm" data-f="detail" data-k="' + esc(s.key) + '" maxlength="160" placeholder="Amount and extras" value="' + esc(m.detail || '') + '" aria-label="Amount and extras for ' + esc(s.label) + '"></div></li>';
+      '<input id="ed-' + esc(s.key) + '" class="inp" data-f="detail" data-k="' + esc(s.key) + '" maxlength="160" placeholder="Amount and extras" value="' + esc(m.detail || '') + '" aria-label="Amount and extras for ' + esc(s.label) + '"></div></li>';
   }).join('');
-  return '<header class="top"><p class="eyebrow">' + (e.isNew ? 'New week' : 'Editing') + '</p><h1>' + esc(p.title) + '<span class="h1-date">Day ' + (i + 1) + '</span></h1><p class="sub">' + esc(fmtShort(p.startDate)) + ' – ' + esc(fmtShort(planEnd(p))) + '</p>' +
-    (hasImg ? '<div class="row-btns"><button class="btn" data-act="eimage">' + IC.image + ' Show plan image</button></div>' : '') +
-    '<nav class="chips" id="chips" aria-label="Days">' + chips + '</nav></header>' +
-    '<div class="stack"><p class="muted small">Change what is different from the plan image. Tap a picture to swap it' + (hasImg ? ' or cut it from the plan image' : '') + '. A meal left empty is removed.</p><ul class="erows">' + rows + '</ul></div>' +
+  return '<header class="top">' + heading('<p class="eyebrow">' + (e.isNew ? 'New week' : 'Editing') + ' · ' + esc(fmtShort(p.startDate)) + ' – ' + esc(fmtShort(planEnd(p))) + '</p><h1>' + esc(p.title) + '<span class="h1-date">Day ' + (i + 1) + '</span></h1>') +
+    '<nav class="chips" id="chips" aria-label="Days">' + dayChips(p, i, 'eday', null) + '</nav></header>' +
+    '<div class="stack"><div class="edit-intro"><p class="caption">Change what is different from the plan image. Tap a picture to swap it' + (hasImg ? ' or cut it from the plan image' : '') + '. A meal left empty is removed.</p>' + (hasImg ? '<button class="btn" data-act="eimage">' + IC.image + 'Show plan image</button>' : '') + '</div><ul class="list">' + rows + '</ul></div>' +
     '<div class="ebar"><div class="in"><button class="btn" data-act="edit-cancel">Cancel</button><button class="btn primary" data-act="edit-save">Save ' + esc(p.title) + '</button></div></div>';
 }
 function render() {
@@ -406,20 +417,24 @@ function mealCtx(sh) {
   const pl = planById(sh.planId); if (!pl) return null;
   return { plan: pl, slot: pl.slots.find((s) => s.key === sh.key), meal: pl.days[sh.d] && pl.days[sh.d].meals[sh.key] };
 }
+function zoomControls(act, z) {
+  return '<div class="zoom-ctl"><button class="btn icon" data-act="' + act + '" data-z="-1" aria-label="Zoom out">' + IC.minus + '</button><button class="btn icon" data-act="' + act + '" data-z="1" aria-label="Zoom in">' + IC.plus + '</button><span class="caption">' + Math.round(z * 100) + '%</span></div>';
+}
 function shMeal(sh) {
-  const c = mealCtx(sh); if (!c || !c.meal || !c.slot) return { title: 'Meal', body: '<p class="muted">This meal is no longer in the plan.</p>' };
+  const c = mealCtx(sh); if (!c || !c.meal || !c.slot) return { title: 'Meal', body: '<p class="caption">This meal is no longer in the plan</p>' };
   const date = addDays(c.plan.startDate, sh.d);
   const done = !!(((S.logs[date] || {}).done || {})[sh.key]);
+  const d = detailOf(c.meal);
   return { title: c.slot.label,
-    body: '<div class="meal-hero"><span class="tile xl">' + pic(c.meal) + '</span><div><p class="slot">Day ' + (sh.d + 1) + ' · ' + esc(fmtShort(date)) + (c.slot.time ? ' · ' + esc(c.slot.time) : '') + '</p><h3>' + esc(c.meal.name) + '</h3>' + (c.meal.detail ? '<p class="dt">' + esc(c.meal.detail) + '</p>' : '') + (c.meal.tag ? '<span class="tagx">' + esc(c.meal.tag) + '</span>' : '') + (c.slot.note ? '<p class="note">' + esc(c.slot.note) + '</p>' : '') + '</div></div>' +
-      '<div class="row-btns"><button class="btn primary" data-act="sheet-tick">' + (done ? 'Undo tick' : IC.check + ' Mark done') + '</button><button class="btn" data-act="edit-meal">' + IC.edit + ' Edit meal</button></div>' };
+    body: '<div class="meal-hero"><span class="plate lg">' + pic(c.meal) + '</span><div class="mt"><p class="slot">Day ' + (sh.d + 1) + ' · ' + esc(fmtShort(date)) + (c.slot.time ? ' · ' + esc(c.slot.time) : '') + '</p><h3>' + esc(c.meal.name) + '</h3>' + (d ? '<p class="dt">' + d + '</p>' : '') + (c.slot.note ? '<p class="slot-note">' + esc(c.slot.note) + '</p>' : '') + '</div></div>' +
+      '<div class="row-btns"><button class="btn' + (done ? '' : ' primary') + '" data-act="sheet-tick">' + (done ? 'Mark not done' : IC.check + 'Mark done') + '</button><button class="btn" data-act="edit-meal">' + IC.edit + 'Edit meal</button></div>' };
 }
 function shForm(sh) {
   const f = sh.form;
-  return { title: 'Edit ' + (sh.slotLabel || 'meal'),
-    body: '<div class="form"><div class="pic-edit"><span class="tile xl">' + pic(f) + '</span><button class="btn" data-act="pick">' + IC.image + ' Change picture</button></div>' +
-      '<label for="f-name">Food</label><input id="f-name" class="inp" maxlength="80" value="' + esc(f.name) + '">' +
-      '<label for="f-detail">Amount and extras</label><input id="f-detail" class="inp" maxlength="160" value="' + esc(f.detail) + '">' +
+  return { title: 'Edit ' + (sh.slotLabel || 'meal').toLowerCase(),
+    body: '<div class="form"><div class="pic-edit"><span class="plate lg">' + pic(f) + '</span><button class="btn" data-act="pick">' + IC.image + 'Change picture</button></div>' +
+      '<label class="flabel" for="f-name">Food</label><input id="f-name" class="inp" maxlength="80" value="' + esc(f.name) + '">' +
+      '<label class="flabel" for="f-detail">Amount and extras</label><input id="f-detail" class="inp" maxlength="160" value="' + esc(f.detail) + '">' +
       (sh.err ? '<p class="err">' + esc(sh.err) + '</p>' : '') +
       '<div class="row-btns"><button class="btn primary" data-act="form-save">Save</button><button class="btn" data-act="form-cancel">Cancel</button></div></div>' };
 }
@@ -444,40 +459,40 @@ function shPicker(sh) {
   let body = src ? '<div class="seg" role="group" aria-label="Picture source"><button data-act="ptab" data-tab="lib" aria-pressed="' + (tab === 'lib') + '">Food pictures</button><button data-act="ptab" data-tab="photo" aria-pressed="' + (tab === 'photo') + '">From plan image</button></div>' : '';
   if (tab === 'photo') {
     const ci = S.imgCache[src.key];
-    if (sh.crop) body += '<div class="meal-hero"><span class="tile xl"><img src="' + esc(sh.crop.url) + '" alt="Cut-out picture"></span><div class="form"><p>Use this picture?</p><div class="row-btns"><button class="btn primary" data-act="crop-use">Use it</button><button class="btn" data-act="crop-again">Tap again</button></div></div></div>';
+    if (sh.crop) body += '<div class="meal-hero"><span class="plate lg"><img src="' + esc(sh.crop.url) + '" alt="Cut-out picture"></span><div class="form"><p class="nm">Use this picture?</p><div class="row-btns"><button class="btn primary" data-act="crop-use">Use it</button><button class="btn" data-act="crop-again">Tap again</button></div></div></div>';
     else if (sh.cropErr) body += '<p class="err">' + esc(sh.cropErr) + '</p>';
-    if (!ci) body += '<p class="muted">Opening the plan image…</p>';
-    else if (ci.err) body += '<p class="err">This image can\'t be opened here.</p>';
-    else body += '<p class="muted small">Tap the food picture you want. Zoom in first if it is small.</p><div class="zoom-ctl"><button class="btn" data-act="zoom" data-z="-1" aria-label="Zoom out">−</button><button class="btn" data-act="zoom" data-z="1" aria-label="Zoom in">+</button><span class="muted small">' + Math.round((sh.zoom || 3) * 100) + '%</span></div><div class="zoombox"><img id="zimg" class="tap" src="' + esc(ci.url) + '" alt="Plan image" style="width:' + Math.round((sh.zoom || 3) * 100) + '%"></div>';
+    if (!ci) body += '<p class="caption">Opening the plan image…</p>';
+    else if (ci.err) body += '<p class="err">This image can\'t be opened here</p>';
+    else body += '<p class="caption">Tap the food picture you want. Zoom in first if it is small.</p>' + zoomControls('zoom', sh.zoom || 3) + '<div class="zoombox"><img id="zimg" class="tap" src="' + esc(ci.url) + '" alt="Plan image" style="width:' + Math.round((sh.zoom || 3) * 100) + '%"></div>';
   } else {
     const t = pickerTarget(sh.back);
-    body += '<ul class="libgrid">' + Object.keys(LIB).filter((k) => !/_\d$/.test(k)).map((k) => '<li><button data-act="pick-lib" data-key="' + k + '" aria-pressed="' + (t.img === k && !t.pic && !t.cropUrl) + '"><span class="tile">' + libImg(k) + '</span>' + esc(LIB[k]) + '</button></li>').join('') +
-      '<li><button data-act="pick-none"><span class="tile"><span class="ph" aria-hidden="true">–</span></span>No picture</button></li></ul>';
+    body += '<ul class="libgrid">' + Object.keys(LIB).filter((k) => !/_\d$/.test(k)).map((k) => '<li><button data-act="pick-lib" data-key="' + k + '" aria-pressed="' + (t.img === k && !t.pic && !t.cropUrl) + '"><span class="plate">' + libImg(k) + '</span>' + esc(LIB[k]) + '</button></li>').join('') +
+      '<li><button data-act="pick-none" aria-pressed="' + (!t.img && !t.pic && !t.cropUrl) + '"><span class="plate"><span class="ph" aria-hidden="true">–</span></span>No picture</button></li></ul>';
   }
   return { title: 'Choose a picture', body };
 }
 function shNew(sh) {
   const f = sh.form; const last = S.plans[S.plans.length - 1];
   return { title: 'Add next week',
-    body: '<div class="form"><label for="nw-title">Name</label><input id="nw-title" class="inp" maxlength="40" value="' + esc(f.title) + '">' +
-      '<label for="nw-start">Day 1 date</label><input id="nw-start" class="inp" type="date" value="' + esc(f.start) + '">' +
+    body: '<div class="form"><label class="flabel" for="nw-title">Name</label><input id="nw-title" class="inp" maxlength="40" value="' + esc(f.title) + '">' +
+      '<label class="flabel" for="nw-start">Day 1 date</label><input id="nw-start" class="inp" type="date" value="' + esc(f.start) + '">' +
       (last ? '<span class="flabel">Start from</span><label class="radio"><input type="radio" name="nw-from" id="nw-copy" value="copy"' + (f.from !== 'blank' ? ' checked' : '') + '> A copy of ' + esc(last.title) + '</label><label class="radio"><input type="radio" name="nw-from" id="nw-blank" value="blank"' + (f.from === 'blank' ? ' checked' : '') + '> Empty meals</label>' : '') +
-      '<span class="flabel">Plan image</span>' + (f.url ? '<img class="preview-img" src="' + esc(f.url) + '" alt="Chosen plan image">' : '<p class="muted small">Optional: choose the WhatsApp image so you can read it while editing and cut food pictures from it.</p>') +
-      '<label class="btn" for="nw-file">' + IC.image + (f.url ? ' Choose another image' : ' Choose plan image') + '</label><input id="nw-file" class="vh" type="file" accept="image/*">' +
+      '<span class="flabel">Plan image, optional</span>' + (f.url ? '<img class="preview-img" src="' + esc(f.url) + '" alt="Chosen plan image">' : '<p class="caption">Read it while you edit, and cut food pictures from it</p>') +
+      '<label class="btn" for="nw-file">' + IC.image + (f.url ? 'Choose another image' : 'Choose plan image') + '</label><input id="nw-file" class="vh" type="file" accept="image/*">' +
       (sh.err ? '<p class="err">' + esc(sh.err) + '</p>' : '') +
       '<button class="btn primary block" data-act="new-create">Create week</button></div>' };
 }
 function shCycle() {
   const v = isDate(S.settings.cycleStart) ? S.settings.cycleStart : '';
-  return { title: 'Seed cycling date', body: '<div class="form"><p>Seed cycling follows the menstrual cycle. Enter the first day of the last period and the app shows which seeds are for each day.</p><label for="cyc-date">First day of last period</label><input id="cyc-date" class="inp" type="date" max="' + todayStr() + '" value="' + v + '"><div class="row-btns"><button class="btn primary" data-act="cycle-save">Save</button>' + (v ? '<button class="btn" data-act="cycle-clear">Clear</button>' : '') + '</div></div>' };
+  return { title: 'Seed cycling date', body: '<div class="form"><p class="para">Seed cycling follows the menstrual cycle. Enter the first day of the last period and the app shows which seeds are for each day.</p><label class="flabel" for="cyc-date">First day of last period</label><input id="cyc-date" class="inp" type="date" max="' + todayStr() + '" value="' + v + '"><div class="row-btns"><button class="btn primary" data-act="cycle-save">Save</button>' + (v ? '<button class="btn" data-act="cycle-clear">Clear</button>' : '') + '</div></div>' };
 }
 function shStart(sh) {
   const p = planById(sh.planId); if (!p) return { title: 'Day 1 date', body: '' };
-  return { title: 'Day 1 date', body: '<div class="form"><p>Pick the date ' + esc(p.title) + ' starts. The other days follow on from it.</p><label for="start-date">Day 1</label><input id="start-date" class="inp" type="date" value="' + p.startDate + '"><div class="row-btns"><button class="btn primary" data-act="start-save">Save</button></div></div>' };
+  return { title: 'Day 1 date', body: '<div class="form"><p class="para">Pick the date ' + esc(p.title) + ' starts. The other days follow on from it.</p><label class="flabel" for="start-date">Day 1</label><input id="start-date" class="inp" type="date" value="' + p.startDate + '"><div class="row-btns"><button class="btn primary" data-act="start-save">Save</button></div></div>' };
 }
 function shImage(sh) {
-  const url = sh.url; const z = sh.zoom || 1;
-  return { title: 'Plan image', body: '<div class="zoom-ctl"><button class="btn" data-act="izoom" data-z="-1" aria-label="Zoom out">−</button><button class="btn" data-act="izoom" data-z="1" aria-label="Zoom in">+</button><span class="muted small">' + Math.round(z * 100) + '%</span></div><div class="zoombox"><img src="' + esc(url) + '" alt="Plan image" style="width:' + Math.round(z * 100) + '%"></div>' };
+  const z = sh.zoom || 1;
+  return { title: 'Plan image', body: zoomControls('izoom', z) + '<div class="zoombox"><img src="' + esc(sh.url) + '" alt="Plan image" style="width:' + Math.round(z * 100) + '%"></div>' };
 }
 
 /* ---------- picture cutting: find the food illustration around a tap ---------- */
@@ -678,7 +693,7 @@ function readForm() { const sh = S.sheet; if (!sh || sh.type !== 'form') return;
 async function saveForm() {
   const sh = S.sheet; readForm();
   const f = sh.form; const name = txt(f.name, 80);
-  if (!name) { sh.err = 'Add the food name.'; renderSheet(); return; }
+  if (!name) { sh.err = 'Add the food name'; renderSheet(); return; }
   const p = planById(sh.planId); if (!p) return closeSheet();
   const meal = { name, detail: txt(f.detail, 160), tag: f.tag || '' };
   if (f.cropBlob) { meal.pic = await savePic(f.cropBlob); URL.revokeObjectURL(f.cropUrl); }
@@ -737,7 +752,7 @@ async function readBackup(file) {
     const data = JSON.parse(await file.text());
     if (!data || data.app !== 'diet-plan' || !Array.isArray(data.plans)) throw new Error('bad');
     S.confirmRestore = { data, when: isDate(String(data.savedAt || '').slice(0, 10)) ? fmtLong(String(data.savedAt).slice(0, 10)) : 'that file' };
-  } catch (e) { toast('That file is not a diet plan backup.'); S.confirmRestore = null; }
+  } catch (e) { toast('That file isn\'t a diet plan backup'); S.confirmRestore = null; }
   render();
 }
 async function applyBackup() {
@@ -801,7 +816,7 @@ document.addEventListener('click', (ev) => {
     }
     case 'new-create': {
       const f = sh.form; const title = txt(($('#nw-title') || {}).value, 40) || f.title; const start = ($('#nw-start') || {}).value;
-      if (!isDate(start)) { sh.err = 'Pick the Day 1 date.'; renderSheet(); break; }
+      if (!isDate(start)) { sh.err = 'Pick the Day 1 date'; renderSheet(); break; }
       const blank = !!($('#nw-blank') && $('#nw-blank').checked);
       const last = S.plans[S.plans.length - 1];
       let plan;
@@ -853,7 +868,7 @@ document.addEventListener('click', (ev) => {
       S.settings = Object.assign({}, S.settings, { cycleStart: v }); persist('settings'); closeSheet(); render();
       break;
     }
-    case 'backup': makeBackup().catch(() => toast('Could not make the backup.')); break;
+    case 'backup': makeBackup().catch(() => toast('Couldn\'t make the backup')); break;
     case 'restore': { const inp = $('#restore-file'); inp.value = ''; inp.click(); break; }
     case 'restore-yes': applyBackup(); break;
     case 'restore-no': S.confirmRestore = null; render(); break;
